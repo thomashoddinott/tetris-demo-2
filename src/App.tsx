@@ -1,35 +1,77 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// GRAVEFALL - 80s Horror Halloween Tetris
+
+import { useEffect } from 'react';
+import { useGameState } from './hooks/useGameState';
+import { useGameLoop } from './hooks/useGameLoop';
+import { useKeyboard } from './hooks/useKeyboard';
+import { GameBoard } from './components/GameBoard';
+import { ScorePanel } from './components/ScorePanel';
+import { VHSFilter } from './components/VHSFilter';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { state, actions, dropSpeed } = useGameState();
+
+  // Game loop - gravity makes pieces fall
+  useGameLoop({
+    callback: actions.tick,
+    interval: dropSpeed,
+    isActive: !state.isGameOver && !state.isPaused && state.currentPiece !== null,
+  });
+
+  // Keyboard controls
+  useKeyboard(
+    {
+      onLeft: actions.moveLeft,
+      onRight: actions.moveRight,
+      onDown: actions.moveDown,
+      onRotate: actions.rotate,
+      onHardDrop: actions.hardDrop,
+      onPause: actions.togglePause,
+    },
+    !state.isGameOver
+  );
+
+  // Auto-start game on mount
+  useEffect(() => {
+    actions.startGame();
+  }, []);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+      <VHSFilter />
+
+      <div className="game-container">
+        <ScorePanel
+          score={state.score}
+          level={state.level}
+          lines={state.lines}
+          nextPiece={state.nextPiece}
+        />
+
+        <div className="game-area">
+          <GameBoard board={state.board} currentPiece={state.currentPiece} />
+
+          {state.isGameOver && (
+            <div className="game-over-overlay">
+              <h2 className="game-over-title">GAME OVER</h2>
+              <p className="final-score">FINAL SCORE: {state.score}</p>
+              <button className="restart-button" onClick={actions.startGame}>
+                RISE AGAIN
+              </button>
+            </div>
+          )}
+
+          {state.isPaused && !state.isGameOver && (
+            <div className="pause-overlay">
+              <h2 className="pause-title">PAUSED</h2>
+              <p>Press P to continue</p>
+            </div>
+          )}
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;

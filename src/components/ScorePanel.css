@@ -1,0 +1,110 @@
+/* Score Panel Styles - Horror Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=VT323&display=swap');
+
+.score-panel {
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 2px solid #39FF14;
+  box-shadow:
+    0 0 20px rgba(57, 255, 20, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  min-width: 250px;
+}
+
+.game-title {
+  font-family: 'Creepster', cursive;
+  font-size: 3rem;
+  color: #39FF14;
+  text-align: center;
+  margin: 0 0 30px 0;
+  text-shadow:
+    0 0 10px #39FF14,
+    0 0 20px #39FF14,
+    0 0 30px #39FF14;
+  letter-spacing: 4px;
+}
+
+.stat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  color: #FF6B35;
+  text-shadow: 0 0 5px #FF6B35;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-family: 'VT323', monospace;
+  font-size: 2rem;
+  color: #39FF14;
+  text-shadow: 0 0 10px #39FF14;
+  min-width: 100px;
+  text-align: right;
+}
+
+.next-piece-container {
+  margin-top: 30px;
+  padding: 15px;
+  background: rgba(45, 27, 78, 0.3);
+  border: 1px solid #39FF14;
+}
+
+.next-piece-preview {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview-row {
+  display: flex;
+  gap: 2px;
+}
+
+.preview-cell {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(45, 27, 78, 0.5);
+}
+
+.preview-cell.filled {
+  box-shadow:
+    0 0 5px currentColor,
+    inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.preview-cell.empty {
+  background: transparent !important;
+  border: none;
+}
+
+.controls-hint {
+  margin-top: 30px;
+  padding: 15px;
+  background: rgba(45, 27, 78, 0.2);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  font-family: 'VT323', monospace;
+  font-size: 0.9rem;
+  color: #39FF14;
+  text-align: center;
+}
+
+.controls-hint p {
+  margin: 5px 0;
+  opacity: 0.7;
+}

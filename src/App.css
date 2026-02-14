@@ -1,42 +1,146 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* GRAVEFALL - Main App Styles */
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0A0A0A 0%, #1a0a2e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Spooky background effect */
+.app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, #0A0A0A 100%),
+    radial-gradient(circle at 20% 80%, rgba(57, 255, 20, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+  pointer-events: none;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.game-container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.game-area {
+  position: relative;
+}
+
+/* Overlays */
+.game-over-overlay,
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  animation: glitch 0.3s ease-in-out;
+}
+
+.game-over-title,
+.pause-title {
+  font-family: 'Creepster', cursive;
+  font-size: 4rem;
+  color: #FF1744;
+  text-shadow:
+    0 0 10px #FF1744,
+    0 0 20px #FF1744,
+    0 0 30px #FF1744,
+    0 0 40px #FF1744;
+  margin: 0 0 20px 0;
+  animation: pulse 2s infinite;
+}
+
+.pause-title {
+  color: #39FF14;
+  text-shadow:
+    0 0 10px #39FF14,
+    0 0 20px #39FF14,
+    0 0 30px #39FF14;
+}
+
+.final-score {
+  font-family: 'VT323', monospace;
+  font-size: 2rem;
+  color: #FF6B35;
+  margin: 0 0 30px 0;
+}
+
+.restart-button {
+  font-family: 'Creepster', cursive;
+  font-size: 1.5rem;
+  padding: 15px 40px;
+  background: #39FF14;
+  color: #0A0A0A;
+  border: none;
+  cursor: pointer;
+  text-shadow: none;
+  box-shadow:
+    0 0 20px #39FF14,
+    inset 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
+}
+
+.restart-button:hover {
+  background: #FF6B35;
+  box-shadow:
+    0 0 30px #FF6B35,
+    inset 0 0 15px rgba(0, 0, 0, 0.5);
+  transform: scale(1.05);
+}
+
+.restart-button:active {
+  transform: scale(0.95);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-5px, 5px);
+  }
+  40% {
+    transform: translate(-5px, -5px);
+  }
+  60% {
+    transform: translate(5px, 5px);
+  }
+  80% {
+    transform: translate(5px, -5px);
+  }
+  100% {
+    transform: translate(0);
   }
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+/* Responsive */
+@media (max-width: 1024px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+  }
 }

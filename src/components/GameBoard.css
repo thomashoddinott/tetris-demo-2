@@ -1,0 +1,66 @@
+/* Game Board Styles with Isometric 3D effect */
+
+.game-board-container {
+  perspective: 1000px;
+  padding: 40px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(20, 30px);
+  gap: 1px;
+  background: rgba(45, 27, 78, 0.3);
+  padding: 2px;
+  border: 2px solid #39FF14;
+  box-shadow:
+    0 0 20px rgba(57, 255, 20, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+
+  /* Isometric transformation */
+  transform: rotateX(60deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(45, 27, 78, 0.5);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: all 0.1s ease;
+}
+
+.cell.empty {
+  background: rgba(10, 10, 10, 0.5);
+}
+
+.cell.filled {
+  transform: translateZ(15px);
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.8),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.block-inner {
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Neon glow effect for filled cells */
+.cell.filled::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.5;
+  z-index: -1;
+}
