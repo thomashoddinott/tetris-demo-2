@@ -35,7 +35,7 @@ function App() {
   // Auto-start game on mount
   useEffect(() => {
     actions.startGame();
-  }, []);
+  }, [actions]);
 
   return (
     <div className="app">
