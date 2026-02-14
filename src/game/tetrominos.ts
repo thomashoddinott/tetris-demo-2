@@ -1,6 +1,6 @@
 // Tetromino shapes and rotations for GRAVEFALL
 
-import { TetrominoType, TetrominoShape } from './types';
+import type { TetrominoType, TetrominoShape } from './types';
 import { COLORS } from './constants';
 
 // Each shape is defined as a 2D array where 1 = block, 0 = empty

@@ -1,6 +1,6 @@
 // Main game board component for GRAVEFALL
 
-import { CellValue, Tetromino } from '../game/types';
+import type { CellValue, Tetromino } from '../game/types';
 import { BOARD_WIDTH, BOARD_HEIGHT, COLORS } from '../game/constants';
 import './GameBoard.css';
 

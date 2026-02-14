@@ -1,6 +1,6 @@
 // Score panel component for GRAVEFALL
 
-import { TetrominoType } from '../game/types';
+import type { TetrominoType } from '../game/types';
 import { getTetrominoShape } from '../game/tetrominos';
 import { COLORS } from '../game/constants';
 import './ScorePanel.css';

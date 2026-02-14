@@ -1,6 +1,6 @@
 // Collision detection for GRAVEFALL
 
-import { Tetromino, CellValue, Position } from './types';
+import type { Tetromino, CellValue, Position } from './types';
 import { BOARD_WIDTH, BOARD_HEIGHT } from './constants';
 
 export function checkCollision(

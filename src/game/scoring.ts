@@ -1,6 +1,6 @@
 // Scoring and line clearing for GRAVEFALL
 
-import { CellValue } from './types';
+import type { CellValue } from './types';
 import { BOARD_WIDTH, SCORE_VALUES, LINES_PER_LEVEL } from './constants';
 
 export interface ClearResult {

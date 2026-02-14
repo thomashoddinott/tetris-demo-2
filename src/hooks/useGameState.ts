@@ -1,7 +1,7 @@
 // Main game state management hook for GRAVEFALL
 
-import { useReducer, useCallback } from 'react';
-import { GameState, GameAction, Tetromino } from '../game/types';
+import { useReducer, useCallback, useMemo } from 'react';
+import type { GameState, GameAction, Tetromino } from '../game/types';
 import { BOARD_WIDTH, BOARD_HEIGHT } from '../game/constants';
 import { getTetrominoShape, getRandomTetrominoType, getNextRotation } from '../game/tetrominos';
 import { checkCollision, canMove, lockPieceToBoard } from '../game/collision';
@@ -290,9 +290,8 @@ export function useGameState() {
     dispatch({ type: 'PAUSE_GAME' });
   }, []);
 
-  return {
-    state,
-    actions: {
+  const actions = useMemo(
+    () => ({
       startGame,
       moveLeft,
       moveRight,
@@ -301,7 +300,13 @@ export function useGameState() {
       hardDrop,
       tick,
       togglePause,
-    },
+    }),
+    [startGame, moveLeft, moveRight, moveDown, rotate, hardDrop, tick, togglePause]
+  );
+
+  return {
+    state,
+    actions,
     dropSpeed: getDropSpeed(state.level),
   };
 }

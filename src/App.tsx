@@ -16,7 +16,7 @@ function App() {
   useGameLoop({
     callback: actions.tick,
     interval: dropSpeed,
-    isActive: !state.isGameOver && !state.isPaused && state.currentPiece !== null,
+    isActive: !state.isGameOver && !state.isPaused,
   });
 
   // Keyboard controls
